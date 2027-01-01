@@ -1,5 +1,11 @@
 # APVM — Portable Zero-WSL Android APK & Game Runner for Windows
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="apvm: Portable zero-WSL Android APK and game runner for Windows, pure Rust + Win32" width="100%">
+</p>
+<!-- visual:end -->
+
 **APVM** is an ultra-lightweight, 100% portable Windows x64 Android package runner and compatibility analyzer built in pure Rust + Win32 (`~0.8 MB` binary, `~10 MB` idle RAM, zero WSL, zero Electron).
 
 ## Highlights
