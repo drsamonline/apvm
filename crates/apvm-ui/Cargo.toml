@@ -1,0 +1,10 @@
+[package]
+name = "apvm-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Ultra-light pure Win32 layout renderer and Edge WebView hybrid runner for APVM"
+
+[dependencies]
+apvm-apk = { path = "../apvm-apk" }
+zip = { version = "2", default-features = false, features = ["deflate"] }

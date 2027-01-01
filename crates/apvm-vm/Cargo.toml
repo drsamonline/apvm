@@ -1,0 +1,9 @@
+[package]
+name = "apvm-vm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Memory-capped pure-Rust Dalvik register VM for APVM Tier 1"
+
+[dependencies]
+apvm-dex = { path = "../apvm-dex" }

@@ -1,0 +1,9 @@
+/target/
+/data/
+/engines/
+/vm/
+/dist/*.zip
+*.part
+*.log
+.DS_Store
+Thumbs.db

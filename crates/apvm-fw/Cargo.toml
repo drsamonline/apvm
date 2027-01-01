@@ -1,0 +1,14 @@
+[package]
+name = "apvm-fw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Minimal Java stdlib and Android SDK shims (incl. winsqlite3 & SharedPreferences) for APVM"
+
+[dependencies]
+apvm-apk = { path = "../apvm-apk" }
+apvm-vm = { path = "../apvm-vm" }
+serde_json = "1"
+
+[dev-dependencies]
+apvm-dex = { path = "../apvm-dex" }

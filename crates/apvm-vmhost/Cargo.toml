@@ -1,0 +1,6 @@
+[package]
+name = "apvm-vmhost"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Optional Tier 2 zero-WSL WHPX/QEMU portable MicroVM controller for APVM"

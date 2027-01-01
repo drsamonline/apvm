@@ -1,0 +1,34 @@
+name: APVM CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  windows-build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check & Clippy
+        run: |
+          cargo check --workspace
+          cargo clippy --workspace --all-targets
+      - name: Test Workspace
+        run: cargo test --workspace
+      - name: Build Release Binary
+        run: cargo build --release
+      - name: Package Portable Artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/stage | Out-Null
+          Copy-Item target/release/apvm.exe dist/stage/apvm.exe
+          Copy-Item README.txt dist/stage/README.txt
+          Compress-Archive -Path dist/stage/* -DestinationPath dist/apvm-portable-win64.zip -Force
+          Get-FileHash dist/apvm-portable-win64.zip -Algorithm SHA256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apvm-portable-win64
+          path: dist/apvm-portable-win64.zip
